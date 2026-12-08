@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>rosegloops — portfolio</title>
+<meta name="description" content="rosegloops — art & image portfolio">
+<style>
+  :root {
+    --bg: #12090c;
+    --bg-2: #1c0d12;
+    --ink: #f6e9ec;
+    --muted: #c4a3ad;
+    --rose: #e8607f;
+    --rose-soft: #f4a9bc;
+    --line: rgba(232,96,127,.22);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background:
+      radial-gradient(1200px 600px at 80% -10%, rgba(232,96,127,.14), transparent 60%),
+      radial-gradient(900px 500px at -10% 30%, rgba(244,169,188,.08), transparent 60%),
+      var(--bg);
+    color: var(--ink);
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--rose-soft); }
+
+  header {
+    padding: clamp(2.5rem, 6vw, 5rem) clamp(1.25rem, 5vw, 4rem) 2rem;
+    text-align: center;
+  }
+  .mark {
+    display: inline-block;
+    font-size: .8rem;
+    letter-spacing: .5em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+  h1 {
+    font-size: clamp(2.6rem, 8vw, 5.5rem);
+    font-weight: 500;
+    letter-spacing: .04em;
+    line-height: 1;
+    background: linear-gradient(120deg, var(--rose-soft), var(--rose) 55%, var(--rose-soft));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .sub {
+    margin-top: 1rem;
+    color: var(--muted);
+    font-style: italic;
+    font-size: clamp(1rem, 2vw, 1.15rem);
+  }
+  .rule {
+    width: 120px;
+    height: 1px;
+    margin: 2rem auto 0;
+    background: linear-gradient(90deg, transparent, var(--rose), transparent);
+  }
+
+  main {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 1.5rem clamp(1rem, 4vw, 3rem) 4rem;
+  }
+
+  .gallery {
+    columns: 3 300px;
+    column-gap: 1.1rem;
+  }
+  .piece {
+    break-inside: avoid;
+    margin-bottom: 1.1rem;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--bg-2);
+    cursor: zoom-in;
+    position: relative;
+    transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease;
+  }
+  .piece:hover {
+    transform: translateY(-4px);
+    border-color: rgba(232,96,127,.55);
+    box-shadow: 0 18px 40px -18px rgba(232,96,127,.35);
+  }
+  .piece img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform .6s ease;
+  }
+  .piece:hover img { transform: scale(1.03); }
+  .piece .tag {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 2rem .9rem .7rem;
+    font-size: .78rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--ink);
+    background: linear-gradient(transparent, rgba(10,4,7,.85));
+    opacity: 0;
+    transition: opacity .35s ease;
+    pointer-events: none;
+  }
+  .piece:hover .tag { opacity: 1; }
+
+  footer {
+    text-align: center;
+    padding: 2.5rem 1rem 3.5rem;
+    color: var(--muted);
+    font-size: .9rem;
+    letter-spacing: .12em;
+  }
+
+  /* Lightbox */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(8,3,5,.92);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3.5rem 1.5rem;
+    z-index: 50;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .3s ease;
+  }
+  .lightbox.open { opacity: 1; pointer-events: auto; }
+  .lightbox img {
+    max-width: 92vw;
+    max-height: 86vh;
+    border-radius: 10px;
+    box-shadow: 0 30px 80px -20px rgba(0,0,0,.8);
+  }
+  .lb-btn {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(28,13,18,.75);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    font-size: 1.6rem;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background .2s ease, border-color .2s ease;
+    user-select: none;
+  }
+  .lb-btn:hover { background: var(--rose); border-color: var(--rose); }
+  .lb-prev { left: 1rem; }
+  .lb-next { right: 1rem; }
+  .lb-close {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    transform: none;
+    font-size: 1.3rem;
+  }
+  .lb-count {
+    position: fixed;
+    bottom: 1.1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--muted);
+    font-size: .85rem;
+    letter-spacing: .25em;
+  }
+  @media (max-width: 640px) {
+    .lb-btn { display: none; }
+  }
+</style>
+</head>
+<body>
+  <header>
+    <span class="mark">portfolio</span>
+    <h1>rosegloops</h1>
+    <p class="sub">a small gallery of selected works</p>
+    <div class="rule"></div>
+  </header>
+
+  <main>
+    <div class="gallery" id="gallery">
+      <figure class="piece" data-src="IMG_0090.png">
+        <img src="IMG_0090.png" alt="rosegloops work 1" loading="lazy">
+        <figcaption class="tag">No. 01</figcaption>
+      </figure>
+      <figure class="piece" data-src="IMG_0264.png">
+        <img src="IMG_0264.png" alt="rosegloops work 2" loading="lazy">
+        <figcaption class="tag">No. 02</figcaption>
+      </figure>
+      <figure class="piece" data-src="IMG_0695.png">
+        <img src="IMG_0695.png" alt="rosegloops work 3" loading="lazy">
+        <figcaption class="tag">No. 03</figcaption>
+      </figure>
+      <figure class="piece" data-src="IMG_1092.png">
+        <img src="IMG_1092.png" alt="rosegloops work 4" loading="lazy">
+        <figcaption class="tag">No. 04</figcaption>
+      </figure>
+      <figure class="piece" data-src="IMG_5557.png">
+        <img src="IMG_5557.png" alt="rosegloops work 5" loading="lazy">
+        <figcaption class="tag">No. 05</figcaption>
+      </figure>
+      <figure class="piece" data-src="IMG_6959.jpeg">
+        <img src="IMG_6959.jpeg" alt="rosegloops work 6" loading="lazy">
+        <figcaption class="tag">No. 06</figcaption>
+      </figure>
+      <figure class="piece" data-src="90EE5914-EC3D-4E03-9359-7972DA94A59E.png">
+        <img src="90EE5914-EC3D-4E03-9359-7972DA94A59E.png" alt="rosegloops work 7" loading="lazy">
+        <figcaption class="tag">No. 07</figcaption>
+      </figure>
+      <figure class="piece" data-src="B6B2CC81-5231-4760-80E7-6E79B57F71BA.png">
+        <img src="B6B2CC81-5231-4760-80E7-6E79B57F71BA.png" alt="rosegloops work 8" loading="lazy">
+        <figcaption class="tag">No. 08</figcaption>
+      </figure>
+    </div>
+  </main>
+
+  <footer>&copy; rosegloops &mdash; all works are the artist's own</footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+    <img id="lbImg" src="" alt="Enlarged artwork">
+    <button class="lb-btn lb-close" id="lbClose" aria-label="Close">&times;</button>
+    <button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous">&#8249;</button>
+    <button class="lb-btn lb-next" id="lbNext" aria-label="Next">&#8250;</button>
+    <div class="lb-count" id="lbCount"></div>
+  </div>
+
+<script>
+(function () {
+  var figures = Array.prototype.slice.call(document.querySelectorAll('.piece'));
+  var lightbox = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lbImg');
+  var lbCount = document.getElementById('lbCount');
+  var current = 0;
+
+  function open(i) {
+    current = (i + figures.length) % figures.length;
+    var fig = figures[current];
+    lbImg.src = fig.getAttribute('data-src');
+    lbImg.alt = fig.querySelector('img').alt;
+    lbCount.textContent = (current + 1) + ' / ' + figures.length;
+    lightbox.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function close() {
+    lightbox.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  figures.forEach(function (fig, i) {
+    fig.addEventListener('click', function () { open(i); });
+  });
+
+  document.getElementById('lbClose').addEventListener('click', close);
+  document.getElementById('lbPrev').addEventListener('click', function (e) {
+    e.stopPropagation(); open(current - 1);
+  });
+  document.getElementById('lbNext').addEventListener('click', function (e) {
+    e.stopPropagation(); open(current + 1);
+  });
+  lightbox.addEventListener('click', function (e) {
+    if (e.target === lightbox) close();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (!lightbox.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') open(current - 1);
+    if (e.key === 'ArrowRight') open(current + 1);
+  });
+})();
+</script>
+</body>
+</html>
