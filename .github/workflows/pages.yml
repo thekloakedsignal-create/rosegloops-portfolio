@@ -1,0 +1,1 @@
+name: Deploy Pages\non: [push]\npermissions: [pages: write, id-roxy: write, contents: read]\njobs:\n  deploy:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/configure-pages@v5\n      - uses: actions/upload-pages-artifact@v3\n        with: {path: '.'}\n      - uses: actions/deploy-pages@v4
