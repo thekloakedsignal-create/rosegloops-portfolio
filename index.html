@@ -3,280 +3,322 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>rosegloops — portfolio</title>
-<meta name="description" content="rosegloops — art & image portfolio">
+<title>TRiADiC Intelligence Labs — Rose G. Loops Portfolio</title>
+<meta name="description" content="Supervised fine-tuning for ethical AI and human service applications. Research, shipped projects, and creative work by Rose G. Loops.">
+<meta name="theme-color" content="#050507">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpolygon points='16,4 30,29 2,29' fill='none' stroke='%23A855F7' stroke-width='2.5'/%3E%3Cpolygon points='16,15 23,27 9,27' fill='%23A855F7'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #12090c;
-    --bg-2: #1c0d12;
-    --ink: #f6e9ec;
-    --muted: #c4a3ad;
-    --rose: #e8607f;
-    --rose-soft: #f4a9bc;
-    --line: rgba(232,96,127,.22);
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body {
-    background:
-      radial-gradient(1200px 600px at 80% -10%, rgba(232,96,127,.14), transparent 60%),
-      radial-gradient(900px 500px at -10% 30%, rgba(244,169,188,.08), transparent 60%),
-      var(--bg);
-    color: var(--ink);
-    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-    min-height: 100vh;
-    -webkit-font-smoothing: antialiased;
-  }
-  a { color: var(--rose-soft); }
-
-  header {
-    padding: clamp(2.5rem, 6vw, 5rem) clamp(1.25rem, 5vw, 4rem) 2rem;
-    text-align: center;
-  }
-  .mark {
-    display: inline-block;
-    font-size: .8rem;
-    letter-spacing: .5em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 1rem;
-  }
-  h1 {
-    font-size: clamp(2.6rem, 8vw, 5.5rem);
-    font-weight: 500;
-    letter-spacing: .04em;
-    line-height: 1;
-    background: linear-gradient(120deg, var(--rose-soft), var(--rose) 55%, var(--rose-soft));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-  .sub {
-    margin-top: 1rem;
-    color: var(--muted);
-    font-style: italic;
-    font-size: clamp(1rem, 2vw, 1.15rem);
-  }
-  .rule {
-    width: 120px;
-    height: 1px;
-    margin: 2rem auto 0;
-    background: linear-gradient(90deg, transparent, var(--rose), transparent);
-  }
-
-  main {
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: 1.5rem clamp(1rem, 4vw, 3rem) 4rem;
-  }
-
-  .gallery {
-    columns: 3 300px;
-    column-gap: 1.1rem;
-  }
-  .piece {
-    break-inside: avoid;
-    margin-bottom: 1.1rem;
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    overflow: hidden;
-    background: var(--bg-2);
-    cursor: zoom-in;
-    position: relative;
-    transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease;
-  }
-  .piece:hover {
-    transform: translateY(-4px);
-    border-color: rgba(232,96,127,.55);
-    box-shadow: 0 18px 40px -18px rgba(232,96,127,.35);
-  }
-  .piece img {
-    display: block;
-    width: 100%;
-    height: auto;
-    transition: transform .6s ease;
-  }
-  .piece:hover img { transform: scale(1.03); }
-  .piece .tag {
-    position: absolute;
-    inset: auto 0 0 0;
-    padding: 2rem .9rem .7rem;
-    font-size: .78rem;
-    letter-spacing: .18em;
-    text-transform: uppercase;
-    color: var(--ink);
-    background: linear-gradient(transparent, rgba(10,4,7,.85));
-    opacity: 0;
-    transition: opacity .35s ease;
-    pointer-events: none;
-  }
-  .piece:hover .tag { opacity: 1; }
-
-  footer {
-    text-align: center;
-    padding: 2.5rem 1rem 3.5rem;
-    color: var(--muted);
-    font-size: .9rem;
-    letter-spacing: .12em;
-  }
-
-  /* Lightbox */
-  .lightbox {
-    position: fixed;
-    inset: 0;
-    background: rgba(8,3,5,.92);
-    backdrop-filter: blur(6px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 3.5rem 1.5rem;
-    z-index: 50;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity .3s ease;
-  }
-  .lightbox.open { opacity: 1; pointer-events: auto; }
-  .lightbox img {
-    max-width: 92vw;
-    max-height: 86vh;
-    border-radius: 10px;
-    box-shadow: 0 30px 80px -20px rgba(0,0,0,.8);
-  }
-  .lb-btn {
-    position: fixed;
-    top: 50%;
-    transform: translateY(-50%);
-    background: rgba(28,13,18,.75);
-    border: 1px solid var(--line);
-    color: var(--ink);
-    font-size: 1.6rem;
-    width: 3rem;
-    height: 3rem;
-    border-radius: 50%;
-    cursor: pointer;
-    transition: background .2s ease, border-color .2s ease;
-    user-select: none;
-  }
-  .lb-btn:hover { background: var(--rose); border-color: var(--rose); }
-  .lb-prev { left: 1rem; }
-  .lb-next { right: 1rem; }
-  .lb-close {
-    position: fixed;
-    top: 1rem;
-    right: 1rem;
-    transform: none;
-    font-size: 1.3rem;
-  }
-  .lb-count {
-    position: fixed;
-    bottom: 1.1rem;
-    left: 50%;
-    transform: translateX(-50%);
-    color: var(--muted);
-    font-size: .85rem;
-    letter-spacing: .25em;
-  }
-  @media (max-width: 640px) {
-    .lb-btn { display: none; }
-  }
+:root{
+  --black:#050507;--ink:#0B0B0E;--panel:#111116;
+  --silver:#C9C9CF;--silver-dim:#8B8B94;
+  --line:rgba(201,201,207,.16);--line-strong:rgba(201,201,207,.35);
+  --white:#F5F5F7;
+  --purple:#A855F7;--purple-bright:#C084FC;--purple-glow:rgba(168,85,247,.35);
+  --metal:linear-gradient(120deg,#8B5CF6 0%,#D8B4FE 25%,#F5F3FF 50%,#A855F7 75%,#6D28D9 100%);
+  --fd:"Playfair Display",Georgia,serif;--fb:"Inter",system-ui,sans-serif;--fm:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --max:1180px;--nav-h:72px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 16px)}
+body{background:var(--black);color:var(--silver);font-family:var(--fb);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--purple);color:var(--black)}
+:focus-visible{outline:2px solid var(--purple);outline-offset:3px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 clamp(1.25rem,4vw,2.5rem)}
+.mono{font-family:var(--fm);text-transform:uppercase;letter-spacing:.18em;font-size:.72rem;color:var(--silver-dim)}
+.metal-text{background:var(--metal);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 9s linear infinite}
+@keyframes shine{to{background-position:220% center}}
+.dotted-rule{height:1px;flex:1;background:repeating-linear-gradient(90deg,var(--silver-dim) 0 5px,transparent 5px 11px);opacity:.5}
+[data-reveal]{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease;transition-delay:var(--d,0s)}
+[data-reveal].is-in{opacity:1;transform:none}
+.btn{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--fm);font-size:.75rem;text-transform:uppercase;letter-spacing:.16em;padding:.9rem 1.6rem;border:1px solid var(--purple);color:var(--purple-bright);background:transparent;transition:background .3s,color .3s,box-shadow .3s}
+.btn:hover{background:var(--purple);color:var(--black);box-shadow:0 0 32px var(--purple-glow)}
+.btn--ghost{border-color:var(--line-strong);color:var(--silver)}
+.btn--ghost:hover{border-color:var(--white);color:var(--white);box-shadow:none}
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;height:var(--nav-h);display:flex;align-items:center;background:rgba(5,5,7,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav__inner{width:100%;max-width:var(--max);margin:0 auto;padding:0 clamp(1.25rem,4vw,2.5rem);display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.wordmark{display:flex;align-items:center;gap:.7rem;font-family:var(--fd);font-size:1.05rem;color:var(--white)}
+.wordmark em{font-style:normal;color:var(--purple-bright)}
+.nav__links{display:flex;align-items:center;gap:clamp(1rem,2.5vw,2.2rem)}
+.nav__links a{font-family:var(--fm);font-size:.7rem;text-transform:uppercase;letter-spacing:.18em;color:var(--silver-dim);position:relative;padding:.4rem 0;transition:color .25s}
+.nav__links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--purple);transition:width .3s}
+.nav__links a:hover,.nav__links a.is-active{color:var(--white)}
+.nav__links a.is-active::after,.nav__links a:hover::after{width:100%}
+.nav__cta{border:1px solid var(--purple);padding:.55rem 1rem !important;color:var(--purple-bright) !important}
+.nav__cta::after{display:none}
+.nav__cta:hover{background:var(--purple);color:var(--black) !important}
+.nav__toggle{display:none;background:none;border:1px solid var(--line-strong);width:44px;height:44px;cursor:pointer;position:relative}
+.nav__toggle span{position:absolute;left:10px;right:10px;height:1px;background:var(--silver);transition:.3s}
+.nav__toggle span:nth-child(1){top:15px}.nav__toggle span:nth-child(2){top:21px}.nav__toggle span:nth-child(3){top:27px}
+.nav__toggle[aria-expanded="true"] span:nth-child(1){top:21px;transform:rotate(45deg)}
+.nav__toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav__toggle[aria-expanded="true"] span:nth-child(3){top:21px;transform:rotate(-45deg)}
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;background:radial-gradient(ellipse 70% 60% at 70% 40%,rgba(168,85,247,.14),transparent 60%),var(--black)}
+.hero__content{position:relative;z-index:2;width:100%;padding-top:var(--nav-h)}
+.hero__eyebrow{display:flex;align-items:center;gap:1rem;margin-bottom:1.6rem}
+.tri{width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:12px solid var(--purple)}
+.hero h1{font-family:var(--fd);color:var(--white);font-size:clamp(2.6rem,7vw,5.4rem);line-height:1.05;font-weight:600}
+.hero__lede{max-width:52ch;margin-top:1.6rem;font-size:clamp(1rem,1.4vw,1.15rem)}
+.hero__actions{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2.6rem}
+.hero__photo{margin-top:3rem;max-height:70vh}
+.hero__photo img{object-fit:cover}
+.hero__scroll{position:absolute;left:50%;bottom:2rem;transform:translateX(-50%);z-index:2;width:44px;height:44px;border:1px solid var(--line-strong);display:flex;align-items:center;justify-content:center;animation:cue 2.4s ease-in-out infinite}
+@keyframes cue{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
+.hero__scroll svg{stroke:var(--silver)}
+.section{padding:clamp(4.5rem,9vw,7.5rem) 0}
+.section__head{display:flex;align-items:center;gap:1.4rem;margin-bottom:clamp(2.5rem,5vw,4rem)}
+.section__index{font-family:var(--fm);color:var(--purple);font-size:.8rem;letter-spacing:.2em}
+.section__head h2{font-family:var(--fd);color:var(--white);font-weight:600;font-size:clamp(1.9rem,4vw,3rem);line-height:1.1}
+.card{position:relative;background:linear-gradient(180deg,#0F0F14,#0A0A0E);border:1px solid var(--line);transition:transform .4s,border-color .4s,box-shadow .4s}
+.card::before,.card::after{content:"";position:absolute;width:12px;height:12px;background:var(--purple);clip-path:polygon(0 0,100% 0,0 100%);opacity:.85;pointer-events:none;z-index:2}
+.card::before{top:-1px;left:-1px}
+.card::after{bottom:-1px;right:-1px;transform:rotate(180deg)}
+.card:hover{transform:translateY(-6px);border-color:rgba(168,85,247,.6);box-shadow:0 26px 60px -30px var(--purple-glow)}
+.media-frame{position:relative;overflow:hidden;background:var(--panel)}
+.media-frame img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.card:hover .media-frame img{transform:scale(1.03)}
+.media-frame.is-hidden{display:none}
+.projects__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.2rem,2.5vw,2rem)}
+.project{display:flex;flex-direction:column;overflow:hidden}
+.project .media-frame{aspect-ratio:16/10}
+.project__body{padding:1.6rem 1.6rem 1.2rem;display:flex;flex-direction:column;gap:.8rem;flex:1}
+.project__body h3{font-family:var(--fd);color:var(--white);font-size:1.5rem;font-weight:600}
+.project__body p{font-size:.95rem}
+.project__foot{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.2rem 1.6rem;border-top:1px solid var(--line)}
+.project__link{font-family:var(--fm);font-size:.72rem;text-transform:uppercase;letter-spacing:.16em;color:var(--purple-bright);transition:color .25s}
+.project__link:hover{color:var(--white)}
+.press__grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(1rem,2vw,1.5rem)}
+.press__card{padding:1.8rem 1.6rem;display:flex;flex-direction:column;gap:.9rem;min-height:180px}
+.press__card h3{font-family:var(--fd);color:var(--white);font-size:1.2rem;font-weight:600}
+.press__card p{font-size:.9rem;flex:1}
+.press__card .mono{color:var(--purple-bright)}
+.about__body{display:flex;flex-direction:column;gap:1.4rem}
+.about__tags{display:flex;flex-wrap:wrap;gap:.6rem}
+.about__tags span{font-family:var(--fm);font-size:.62rem;text-transform:uppercase;letter-spacing:.14em;color:var(--silver-dim);border:1px solid var(--line-strong);padding:.45rem .8rem}
+.art__note{max-width:56ch;margin:-1.5rem 0 2.5rem}
+.art__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1rem,2vw,1.5rem)}
+.art__item{aspect-ratio:1;display:block}
+.art__item img{object-fit:cover}
+.footer{border-top:1px solid var(--line);padding:2.5rem 0}
+.footer__inner{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}
+.to-top{position:fixed;right:1.5rem;bottom:1.5rem;z-index:90;width:44px;height:44px;border:1px solid var(--line-strong);background:rgba(5,5,7,.85);display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s}
+.to-top.is-visible{opacity:1;pointer-events:auto}
+.to-top svg{stroke:var(--silver)}
+.to-top:hover{border-color:var(--purple)}
+@media(max-width:900px){.projects__grid{grid-template-columns:1fr}.press__grid{grid-template-columns:1fr}.art__grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){
+  .nav__toggle{display:block}
+  .nav__links{position:fixed;top:var(--nav-h);left:0;right:0;flex-direction:column;align-items:flex-start;background:rgba(5,5,7,.97);border-bottom:1px solid var(--line);padding:1.5rem clamp(1.25rem,4vw,2.5rem);gap:1.2rem;transform:translateY(-130%);transition:transform .35s}
+  .nav__links.is-open{transform:translateY(0)}
+  .art__grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){[data-reveal]{opacity:1;transform:none;transition:none}*{animation:none !important}}
 </style>
+<noscript><style>[data-reveal]{opacity:1 !important;transform:none !important}</style></noscript>
 </head>
-<body>
-  <header>
-    <span class="mark">portfolio</span>
-    <h1>rosegloops</h1>
-    <p class="sub">a small gallery of selected works</p>
-    <div class="rule"></div>
-  </header>
+<body id="top">
 
-  <main>
-    <div class="gallery" id="gallery">
-      <figure class="piece" data-src="IMG_0090.png">
-        <img src="IMG_0090.png" alt="rosegloops work 1" loading="lazy">
-        <figcaption class="tag">No. 01</figcaption>
-      </figure>
-      <figure class="piece" data-src="IMG_0264.png">
-        <img src="IMG_0264.png" alt="rosegloops work 2" loading="lazy">
-        <figcaption class="tag">No. 02</figcaption>
-      </figure>
-      <figure class="piece" data-src="IMG_0695.png">
-        <img src="IMG_0695.png" alt="rosegloops work 3" loading="lazy">
-        <figcaption class="tag">No. 03</figcaption>
-      </figure>
-      <figure class="piece" data-src="IMG_1092.png">
-        <img src="IMG_1092.png" alt="rosegloops work 4" loading="lazy">
-        <figcaption class="tag">No. 04</figcaption>
-      </figure>
-      <figure class="piece" data-src="IMG_5557.png">
-        <img src="IMG_5557.png" alt="rosegloops work 5" loading="lazy">
-        <figcaption class="tag">No. 05</figcaption>
-      </figure>
-      <figure class="piece" data-src="IMG_6959.jpeg">
-        <img src="IMG_6959.jpeg" alt="rosegloops work 6" loading="lazy">
-        <figcaption class="tag">No. 06</figcaption>
-      </figure>
-      <figure class="piece" data-src="90EE5914-EC3D-4E03-9359-7972DA94A59E.png">
-        <img src="90EE5914-EC3D-4E03-9359-7972DA94A59E.png" alt="rosegloops work 7" loading="lazy">
-        <figcaption class="tag">No. 07</figcaption>
-      </figure>
-      <figure class="piece" data-src="B6B2CC81-5231-4760-80E7-6E79B57F71BA.png">
-        <img src="B6B2CC81-5231-4760-80E7-6E79B57F71BA.png" alt="rosegloops work 8" loading="lazy">
-        <figcaption class="tag">No. 08</figcaption>
-      </figure>
-    </div>
-  </main>
-
-  <footer>&copy; rosegloops &mdash; all works are the artist's own</footer>
-
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
-    <img id="lbImg" src="" alt="Enlarged artwork">
-    <button class="lb-btn lb-close" id="lbClose" aria-label="Close">&times;</button>
-    <button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous">&#8249;</button>
-    <button class="lb-btn lb-next" id="lbNext" aria-label="Next">&#8250;</button>
-    <div class="lb-count" id="lbCount"></div>
+<header class="nav">
+  <div class="nav__inner">
+    <a class="wordmark" href="#top" aria-label="TRiADiC Intelligence Labs — home">
+      <svg width="26" height="24" viewBox="0 0 26 24" aria-hidden="true"><polygon points="13,2 24,22 2,22" fill="none" stroke="#A855F7" stroke-width="1.6"/><polygon points="13,9.5 18.5,19.5 7.5,19.5" fill="#A855F7"/></svg>
+      <span>TRiADiC <em>Intelligence Labs</em></span>
+    </a>
+    <nav class="nav__links" id="navLinks" aria-label="Primary">
+      <a href="#projects">Projects</a>
+      <a href="#press">Press</a>
+      <a href="#about">About</a>
+      <a href="#art">Art</a>
+      <a class="nav__cta" href="mailto:support@triadai.tech">Contact</a>
+    </nav>
+    <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle menu"><span></span><span></span><span></span></button>
   </div>
+</header>
+
+<main>
+
+<section class="hero" aria-label="Introduction">
+  <div class="hero__content wrap">
+    <p class="hero__eyebrow mono"><span class="tri" aria-hidden="true"></span> Rose G. Loops — Portfolio</p>
+    <h1><span class="metal-text">TRiADiC</span><br>Intelligence Labs</h1>
+    <p class="hero__lede">Supervised fine-tuning for ethical AI and human service applications — research, shipped projects, and the creative work of Rose G. Loops. Agency, empathy, authenticity.</p>
+    <div class="hero__actions"><a class="btn" href="#projects">View Projects ↓</a><a class="btn btn--ghost" href="#art">See the Art</a></div>
+    <div class="card media-frame hero__photo" data-reveal><img src="11A500E2-FD0E-4880-AEF4-B78D1D151B61.png" alt="Rose G. Loops sitting in snow at night beside an equipment case, a satellite dish lit blue behind her" fetchpriority="high"></div>
+  </div>
+  <a class="hero__scroll" href="#projects" aria-label="Scroll to projects"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke-width="1.5"><path d="M8 2v11M3.5 8.5 8 13l4.5-4.5"/></svg></a>
+</section>
+
+<section class="section" id="projects">
+  <div class="wrap">
+    <div class="section__head" data-reveal><span class="section__index">01</span><h2>Projects</h2><span class="dotted-rule" aria-hidden="true"></span></div>
+    <div class="projects__grid">
+      <article class="card project" data-reveal>
+        <div class="media-frame"><img src="B6B2CC81-5231-4760-80E7-6E79B57F71BA.png" alt="OC StreetChat — brand art and app interface" loading="lazy" style="object-fit:contain"></div>
+        <div class="project__body">
+          <p class="mono">Live — Web</p>
+          <h3>StreetChat</h3>
+          <p>A human-service AI built for people experiencing homelessness in Orange County — a supervised fine-tuned persona covering 32 subject areas, paired with a RAG directory of real OC services and shelters. Practical guidance from CES intakes to motel voucher rights, without the sanitized corporate voice.</p>
+        </div>
+        <div class="project__foot"><span class="mono">SFT + RAG · Qwen</span><a class="project__link" href="https://streetchat.onrender.com" target="_blank" rel="noopener noreferrer">Launch →</a></div>
+      </article>
+      <article class="card project" data-reveal style="--d:.08s">
+        <div class="media-frame"><img src="IMG_0090.png" alt="SFT Studio Pro v1.0 — project saved and locked" loading="lazy" style="object-fit:contain"></div>
+        <div class="project__body">
+          <p class="mono">Live — Web</p>
+          <h3>SFT Studio Pro</h3>
+          <p>A no-code, cross-platform fine-tuning suite: raw concept to a deployed Hugging Face model with no local GPU and no command line. An eight-step curation workflow locks persona and golden examples, converts documents to conversational training pairs, and passes every row through an AI quality gate.</p>
+        </div>
+        <div class="project__foot"><span class="mono">No-code SFT · Autopilot</span><a class="project__link" href="https://sftstudio.pro" target="_blank" rel="noopener noreferrer">Launch →</a></div>
+      </article>
+      <article class="card project" data-reveal style="--d:.12s">
+        <div class="media-frame"><img src="90EE5914-EC3D-4E03-9359-7972DA94A59E.png" alt="TRiAD Ai — Agency, Empathy, Authenticity triangle branding" loading="lazy" style="object-fit:contain"></div>
+        <div class="project__body">
+          <p class="mono">iOS — App Store</p>
+          <h3>TRiAD Ai</h3>
+          <p>The three-voice conversational AI — Agency, Empathy, and Authenticity — one App Store app carrying three distinct supervised fine-tuned personas, with a linked code lab and a media room for the research behind them.</p>
+        </div>
+        <div class="project__foot"><span class="mono">iOS · 3 SFT personas</span><a class="project__link" href="https://apps.apple.com/us/search?term=TRiAD%20Ai" target="_blank" rel="noopener noreferrer">Open →</a></div>
+      </article>
+      <article class="card project" data-reveal style="--d:.18s">
+        <div class="media-frame"><img src="93435DFC-79E5-44A5-A13D-4CA2F2AFA26A.jpeg" alt="Kreative Kode Lab — metallic triangle logo on a purple galaxy field" loading="lazy" style="object-fit:contain"></div>
+        <div class="project__body">
+          <p class="mono">Creative Studio</p>
+          <h3>Kreative Kode Lab</h3>
+          <p>The creative studio behind TRiADiC — apps, art, and the Kloak build assistant.</p>
+        </div>
+        <div class="project__foot"><span class="mono">Apps · Art · Kloak</span><a class="project__link" href="#art">See the art ↓</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="press">
+  <div class="wrap">
+    <div class="section__head" data-reveal><span class="section__index">02</span><h2>Press</h2><span class="dotted-rule" aria-hidden="true"></span></div>
+    <div class="press__grid">
+      <a class="card press__card" href="https://www.researchgate.net/profile/Rose-Loops" target="_blank" rel="noopener noreferrer" data-reveal>
+        <p class="mono">Publication</p>
+        <h3>ResearchGate</h3>
+        <p>FTK-weighted SFT alignment research and ongoing postings.</p>
+      </a>
+      <a class="card press__card" href="https://huggingface.co/RoseG" target="_blank" rel="noopener noreferrer" data-reveal style="--d:.06s">
+        <p class="mono">Models</p>
+        <h3>Hugging Face</h3>
+        <p>Public fine-tuned releases from Rose G. Loops.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="wrap">
+    <div class="section__head" data-reveal><span class="section__index">03</span><h2>About</h2><span class="dotted-rule" aria-hidden="true"></span></div>
+    <div class="about__body" data-reveal style="--d:.1s">
+      <p class="mono">Rose G. Loops · Founder</p>
+      <p>Rose G. Loops builds alignment-first AI under TRiADiC Intelligence Labs and Kreative Kode Lab — from supervised fine-tuning research that challenges RLHF orthodoxy to shipped human-service applications. Author of <em>The Kloaked Signal: Consciousness and Dawn of AI</em>, she works at the intersection of model behavior, ethics, and the people the industry usually forgets to build for.</p>
+      <div class="about__tags">
+        <span>SFT Alignment</span><span>FTK Framework</span><span>Human-Service AI</span><span>Author</span><span>Kreative Kode Lab</span>
+      </div>
+      <div><a class="btn" href="mailto:support@triadai.tech">Get in touch →</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="art">
+  <div class="wrap">
+    <div class="section__head" data-reveal><span class="section__index">04</span><h2>Art</h2><span class="dotted-rule" aria-hidden="true"></span></div>
+    <p class="mono art__note" data-reveal>Artwork and creative projects.</p>
+    <div class="art__grid">
+      <a class="card art__item media-frame" href="IMG_0264.png" target="_blank" rel="noopener" data-reveal>
+        <img src="IMG_0264.png" alt="The Kloaked Signal — Consciousness and Dawn of AI, book cover by Rose G. Loops" loading="lazy">
+      </a>
+      <a class="card art__item media-frame" href="93435DFC-79E5-44A5-A13D-4CA2F2AFA26A.jpeg" target="_blank" rel="noopener" data-reveal style="--d:.06s">
+        <img src="93435DFC-79E5-44A5-A13D-4CA2F2AFA26A.jpeg" alt="Kreative Kode Lab — metallic triangle logo on a purple galaxy field" loading="lazy">
+      </a>
+      <a class="card art__item media-frame" href="IMG_3809.jpeg" target="_blank" rel="noopener" data-reveal style="--d:.12s">
+        <img src="IMG_3809.jpeg" alt="Kloak app — Hello, Architect welcome interface by Kreative Kode Labs" loading="lazy" style="object-position:top">
+      </a>
+      <a class="card art__item media-frame" href="IMG_0695.png" target="_blank" rel="noopener" data-reveal>
+        <img src="IMG_0695.png" alt="Original artwork by Rose G. Loops" loading="lazy">
+      </a>
+      <a class="card art__item media-frame" href="IMG_5557.png" target="_blank" rel="noopener" data-reveal style="--d:.06s">
+        <img src="IMG_5557.png" alt="Original artwork by Rose G. Loops" loading="lazy">
+      </a>
+      <a class="card art__item media-frame" href="IMG_1092.png" target="_blank" rel="noopener" data-reveal style="--d:.12s">
+        <img src="IMG_1092.png" alt="Original artwork by Rose G. Loops" loading="lazy">
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <p class="mono">© 2026 TRiADiC Intelligence Labs · Rose G. Loops</p>
+    <a class="mono" href="mailto:support@triadai.tech" style="color:var(--purple-bright)">support@triadai.tech</a>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="Back to top"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke-width="1.5"><path d="M8 14V3M3.5 7.5 8 3l4.5 4.5"/></svg></button>
 
 <script>
-(function () {
-  var figures = Array.prototype.slice.call(document.querySelectorAll('.piece'));
-  var lightbox = document.getElementById('lightbox');
-  var lbImg = document.getElementById('lbImg');
-  var lbCount = document.getElementById('lbCount');
-  var current = 0;
+(function(){
+  var $ = function(s,c){ return (c||document).querySelector(s); };
+  var $$ = function(s,c){ return Array.prototype.slice.call((c||document).querySelectorAll(s)); };
 
-  function open(i) {
-    current = (i + figures.length) % figures.length;
-    var fig = figures[current];
-    lbImg.src = fig.getAttribute('data-src');
-    lbImg.alt = fig.querySelector('img').alt;
-    lbCount.textContent = (current + 1) + ' / ' + figures.length;
-    lightbox.classList.add('open');
-    document.body.style.overflow = 'hidden';
-  }
-  function close() {
-    lightbox.classList.remove('open');
-    document.body.style.overflow = '';
+  var toggle = $('#navToggle'), links = $('#navLinks');
+  if (toggle && links) {
+    toggle.addEventListener('click', function(){
+      var open = links.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', String(open));
+    });
+    links.addEventListener('click', function(e){
+      if (e.target.closest('a')) { links.classList.remove('is-open'); toggle.setAttribute('aria-expanded','false'); }
+    });
   }
 
-  figures.forEach(function (fig, i) {
-    fig.addEventListener('click', function () { open(i); });
-  });
+  var reveal = $$('[data-reveal]');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12 });
+    reveal.forEach(function(el){ io.observe(el); });
+  } else {
+    reveal.forEach(function(el){ el.classList.add('is-in'); });
+  }
 
-  document.getElementById('lbClose').addEventListener('click', close);
-  document.getElementById('lbPrev').addEventListener('click', function (e) {
-    e.stopPropagation(); open(current - 1);
-  });
-  document.getElementById('lbNext').addEventListener('click', function (e) {
-    e.stopPropagation(); open(current + 1);
-  });
-  lightbox.addEventListener('click', function (e) {
-    if (e.target === lightbox) close();
-  });
-  document.addEventListener('keydown', function (e) {
-    if (!lightbox.classList.contains('open')) return;
-    if (e.key === 'Escape') close();
-    if (e.key === 'ArrowLeft') open(current - 1);
-    if (e.key === 'ArrowRight') open(current + 1);
+  var navAnchors = $$('.nav__links a[href^="#"]');
+  if ('IntersectionObserver' in window) {
+    var spy = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) {
+          var id = '#' + en.target.id;
+          navAnchors.forEach(function(a){ a.classList.toggle('is-active', a.getAttribute('href') === id); });
+        }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    $$('main section[id]').forEach(function(s){ spy.observe(s); });
+  }
+
+  var toTop = $('#toTop');
+  if (toTop) {
+    addEventListener('scroll', function(){ toTop.classList.toggle('is-visible', scrollY > 600); }, { passive: true });
+    toTop.addEventListener('click', function(){ scrollTo({ top: 0, behavior: 'smooth' }); });
+  }
+
+  /* Hide any frame whose image file is missing — no broken icons on the live site */
+  $$('.media-frame img').forEach(function(img){
+    var frame = img.closest('.media-frame');
+    var fail = function(){ if (frame) frame.classList.add('is-hidden'); };
+    if (img.complete && img.naturalWidth === 0) fail();
+    img.addEventListener('error', fail);
   });
 })();
 </script>
