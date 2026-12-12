@@ -65,7 +65,7 @@ The following files are referenced by the current website:
 | `IMG_5940.jpeg` | Homepage hero image |
 | `IMG_1354.png` | SFT Studio Pro product image |
 | `IMG_1353.png` | OC StreetChat product image |
-| `IMG_0090.png` | Kreative Kode Labs product image |
+| `IMG_1356.png` | Kreative Kode Labs product image |
 | `60E6AC62-0057-47B0-9803-D1DEE88726B9.png` | TRiAD Ai product image |
 | `IMG_5557.png` | Research section feature image |
 | `IMG_1357.png` | Press & Public Appearances feature image |
