@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
 
+User-agent: Googlebot
+Allow: /
+
 Sitemap: https://thekloakedsignal-create.github.io/rosegloops-portfolio/sitemap.xml
